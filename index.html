@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>For Aduu ❤️</title>
+
+<style>
+body {
+    margin:0;
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(to bottom, #fff1f5, #ffe4ec);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.container {
+    text-align:center;
+    max-width:700px;
+    padding:40px;
+}
+
+h1 {
+    color:#c94f7c;
+    font-weight:300;
+}
+
+p {
+    font-size:18px;
+    color:#444;
+    line-height:1.6;
+}
+
+button {
+    margin-top:25px;
+    padding:12px 25px;
+    border:none;
+    background:#c94f7c;
+    color:white;
+    border-radius:25px;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover {
+    background:#a83d63;
+}
+
+.reasonBox {
+    margin-top:30px;
+    font-size:20px;
+    color:#333;
+    min-height:80px;
+}
+
+#screen2 {
+    display:none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="screen1">
+    <h1>Hi Aduu ❤️</h1>
+    <p>I built something for you.</p>
+    <button onclick="nextScreen()">Click to see what I built</button>
+</div>
+
+<div class="container" id="screen2">
+    <h1>14 Reasons I Choose You</h1>
+    <p>Each click reveals something I truly feel.</p>
+    <button onclick="revealReason()">Reveal</button>
+    <div class="reasonBox" id="reasonText"></div>
+</div>
+
+<script>
+
+const reasons = [
+
+`The first time we talked…
+The first time you sent me that friend request on Instagram…
+I still remember it so clearly.
+When I saw your smile and your eyes in that profile picture, I genuinely paused.
+I remember thinking, “She’s too beautiful for me."
+But at the same time… I was just a guy who wanted love.
+And when I looked at you, something sparked inside me.
+I can’t explain it properly 
+but seeing you made me feel this strange comfort,
+like I had just found someone I didn’t even know I was looking for. Bss etna pata tha ki ek baari mujhe baat krni h ye ladki se and when you sent me the very fisrt reply my heart was really beating fast like asa kabhi hua he nhi tha ki kisi ladki se pheli baaari baat kr k etna accha feel hua`,
+
+`The way you care more than you admit. Jab bhi mujhe kuch hota h tum fatafat se sabh chodh kr mujhe text krti ho aur puree time mere baree mai sochti ho , i know woh ander se jab guilt ata hai ki yrr waha hoti toh acche se care krti per what makes me feel better? , the caring part of you ... etni dur se bhi aap merco etna comfort provide krti h aur merco etna special feel krwati hai ... badi se badi problem choti lagne lagti h kyunki meri aduu ne merco comfort kiya h mujhe hehe `,
+
+`How you try even when things are hard. Its not always important ki hum dono humesha thik ho kabhi kabhi hum jab dono he low hote h ya fir dono he thake hote h ,instead of getting annoyed or irritated you always try to cheer me up or try your best to make me feel better and tumhe lagta hoga its not enough but I notice everything ye choti choti cheeze he apko khass banati h hehe`,
+
+`The little attitude you give me when you pretend to be annoyed. The funny part ;) I LOVE THE WAY YOU SAY  'whatever' its so cute yrrrr !! kabhi kabhi toh mai jaan bhuj kr tumhe annoy krne ka try krta hu just to hear that 'whatever' asa lgta h etni pyaari si ladki h yrr upr se ye uska cute sa attitude jitni pyaari utna uska cute sa attitude jab annoyed hoti h, its so funny and cute asf`,
+
+`The way you listen when I’m stressed. yeah... one of the most comforting part about you , jab bhi mai stressed hota hu ya fir overthinking krta hu , aap humesha mujhe aram se sunti h and way you say ' kya hua mere bacche ko' It feels so safe and you comfort me like your own child and ye cheez sabse acchi lagti h the way you comfort and the way you make me feel so safe like etna dur bethi ho but asa feel hota h ki apki arms mai wrapped hu jab bhi mujhe stressed feel hota h `,
+
+`The way you make distance feel smaller. hehe jab hum call per ya video call per hote h I feel like distance jesi koi cheez he nhi hoti asa lgta h ki tum mere samne he ho aur mere se baat kr rhi ho, woh miss krne wali feeling  ek dum se bhot kum ho jati jab bhi apki awaz sunta hu bss maan krta h ki apni arms mai kaad krlu tumhe aur etni sari kisses du ki affectionate word bhi uss cheez ko describe na kr paye.`,
+
+`The way you say my name. I know aap mera naam rarely leti hai per jab bhi leti h it feels like mere pass duniya ka sabse best name hai . The most funny way you say when i say something really disguisting 'chiiii karan!' uf haha ahh my name is so special when you say it , like koi bhi mera naam bole but jab tum bolti ho tabh realise hota h I have got the best name in the world because meri aduu ne bola hai `,
+
+`How it makes me feel when you laugh . Ye cheez sabse zayda merco accha feel krwati jab bhi tum hassti ho na merco asa lagta h ki meri sari kushiya wapis aa gyi h and merco asa feel hota ki mai tumhe kush rakh paa rha hu and you know sabse zayda mujhe tumhe hasa kr kab maza ata h ?. When you are stressed and sad aur fir mai tumhe hasa duu toh mujhe ander se kushi hoti h woh pyaari si hassi sunee k liye and mai literally tapad jata hu kabhi kabhi tumhri ek pyaari si hassi sunne ko `,
+
+`How safe I feel being honest with you. Yehi toh ek cheez chaiye hoti thi mujhe past mai ki mai kisi se apni feelings share kr sku honestly ho kr and I am so grateful and happy ki mujhe ek asi ladki mil gyii hai jiske sath mai kya feel kr rha hu woh share kr skta hu and the best part? SHE DON'T JUDGE ME YAYYY heheh mujhe etna safe feel hota h na aduu kya batau sari feelings dil ki tumhe bata kr etna accha lgta h bss fir lgta h ki shaadi toh esi ladki se krni hai, like seriously mai kisi se casually apni feelings share nhi kr skta bhale choti si choti cheez ho , kyunki mujhe pata h meri aduuu mujhe judge nhi kregi woh mujhe sunegi hehe bhale mai usee etna he kyu na bolu ki mujhe potty aa rhi hai... wase ye likhte hue bhi mujhe abbhi potty aa rhi hai...... kr k aya!! LOL `,
+
+`The way you talk when you’re serious about something. AH meri adu ka serious mode and ye tabhi chalu hota h jab mai apni health ya fir koi stupidity krta hu and ye part bhi mujhe bada pyara lgta h asa lgta h ki meri liye koi etni care kr rha hai even more than my parents and tabh tumhri tone and awaz mai jab tension and pyaar ek sath niklta h I just want to hug you and say you sorry ki mai asi harkte krta hu etni pyaari si ladki ko mai tension de rha hu , per its one of the best part and tumhre ane k baad se mai apna etna dhyaan rakh rha hu I know hehe `,
+
+`The future I quietly imagine with you. I am very serious about this realtionship aditi, like seriously mai roz apke sath ek future imagine krta hu where its me and you and humre bacche , but baccho se phle bhi mujhe apke sath ek alag zindagi jini h where its just me and you aur humre sapne aur expectations - I wanna travel around with , i want to do small things with you like walk per jana and walk krte hue samne na dekhne ki jagha tumhe admire krna bhale gir jaau per apke pyaar mai already gira hua hu so baar baar girunga toh bhi koi problem nhi h kyunki apke pyaar mai girne se dard nhi hota ( flirty huh)  aur aur sabse badi baat mujhe SHAADI krni h apse ye sabse main cheez mai roz imagine krta hu apke sath jab bhi uthta hu tum ati ho aur sath sath ye bhi bolta hu ' yaar shaadi krni aduu se' bhale kitni bhi problems aye jaan shaadi ya khi bhi I will fight till my last breath agar tum nhi toh future he nhi mera toh yar .. and aur bhi bhot cheeze maine imagine ki hai per words are not gonna fit all that hehe `,
+
+`A soft memory. The memory which i still freshly remains inside my head was when you hugged me in belgium waffles for the first time and your lips touched my neck ... those butterfiles and shivers ran through my body etna accha lga tha mujhe ki my body was getting overloaded with happiness and love mera toh maan kr rha tha ki ek aur baar mang lu but nhi fir pervert lgta ahem... mang lena chaiye tha :( `,
+
+`The inside joke… your pussy is also the of the things i love the most not just in a pervert way but emotionally ( I know you think its werid and laughing behind the screen ) but you know after we have sex we will feel more closer and uske baad hassi nhi ayegi i will literally give you a forehead kiss and promise you that I am still only yours mai khi nhi jaa rha tumhe chodhh kr kyunki ladkiyo ko sex k baad overthinking hoti h even though trust hota h per I am different tum agar nhi bhi bologi I will still comfort and assure you that I love you so much and I am gonna stay yours forever`,
+
+`And finally… because you are not just someone I love… you are someone I respect, admire, and want beside me in every version of my life.Because no matter what happens I will still fight and stand for this realtionship.Not because you’re perfect.
+Not because everything is easy.
+But because after everything I’ve felt, noticed, admired, and loved about you…
+I still choose you.
+Every day.
+Even from miles away.
+I love you so much meri jaan ... Happy Valentines to you , my future wife I will always love you and never make you feel like unloved aur mai hu na sambhal lenge hum dono sabh hehe i can fight the whole world for you hehe and tumhe hrr ek cheez  joh tumhe loved feel karwaye mai dene ko humesha tyaara tha and aur rahunga hehe  `
+];
+
+let index = 0;
+
+function nextScreen(){
+    document.getElementById("screen1").style.display = "none";
+    document.getElementById("screen2").style.display = "block";
+}
+
+function revealReason(){
+    if(index < reasons.length){
+        document.getElementById("reasonText").innerHTML = reasons[index];
+        index++;
+    } else {
+        document.getElementById("reasonText").innerHTML =
+        "<br><strong>Happy Valentine's Day ❤️<br><br>Love always,<br>Cupcake</strong>";
+    }
+}
+
+</script>
+
+</body>
+</html>
